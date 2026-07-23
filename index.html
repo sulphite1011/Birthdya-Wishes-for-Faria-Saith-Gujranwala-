@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Dear Faria</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --rose: #e91e63;
+            --rose-light: #f48fb1;
+            --rose-dark: #ad1457;
+            --gold: #ffd700;
+            --gold-light: #fff3b0;
+            --cream: #fff8e7;
+            --deep-bg: #1a0510;
+        }
+        
+        body {
+            overflow: hidden;
+            background: linear-gradient(180deg, #1a0510 0%, #2d0a1a 30%, #1a0510 60%, #0f0308 100%);
+            font-family: 'Poppins', sans-serif;
+            height: 100vh;
+            width: 100vw;
+            position: relative;
+        }
+        
+        /* ============ BUTTERFLY CANVAS ============ */
+        #butterfly-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        /* ============ GLOWING ORBS ============ */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            filter: blur(60px);
+            opacity: 0.4;
+            animation: orbFloat 15s ease-in-out infinite;
+        }
+        @keyframes orbFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(50px, -30px) scale(1.1); }
+            50% { transform: translate(-30px, 50px) scale(0.9); }
+            75% { transform: translate(40px, 40px) scale(1.05); }
+        }
+        
+        /* ============ FLOATING ROSE PETALS (CSS) ============ */
+        .petal-css {
+            position: fixed;
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0.6;
+        }
+        .petal-css::before {
+            content: '';
+            display: block;
+            width: 20px; height: 20px;
+            background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+            border-radius: 0 50% 50% 50%;
+            transform: rotate(45deg);
+            animation: petalRotate linear infinite;
+        }
+        @keyframes petalRotate {
+            0% { transform: rotate(0deg) translateX(0); }
+            100% { transform: rotate(360deg) translateX(50px); }
+        }
+        
+        /* ============ SCREENS ============ */
+        .screen {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 20px;
+        }
+        .screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.9) translateY(30px);
+        }
+        
+        /* ============ SCREEN 1: ENCHANTED GARDEN ENTRANCE ============ */
+        .garden-frame {
+            border: 2px solid rgba(255, 215, 0, 0.2);
+            border-radius: 40px;
+            padding: 60px 50px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+            backdrop-filter: blur(20px);
+            box-shadow: 
+                0 0 80px rgba(233, 30, 99, 0.15),
+                inset 0 0 80px rgba(255, 215, 0, 0.03),
+                0 30px 60px rgba(0,0,0,0.4);
+            position: relative;
+            overflow: hidden;
+            max-width: 440px;
+            width: 100%;
+        }
+        .garden-frame::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(255,215,0,0.03), transparent, rgba(233,30,99,0.03), transparent);
+            animation: frameRotate 10s linear infinite;
+        }
+        @keyframes frameRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .garden-frame > * { position: relative; z-index: 1; }
+        
+        .rose-emblem {
+            width: 90px; height: 90px;
+            margin: 0 auto 25px;
+            position: relative;
+        }
+        .rose-emblem svg {
+            width: 100%; height: 100%;
+            filter: drop-shadow(0 0 20px rgba(233, 30, 99, 0.6));
+            animation: rosePulse 3s ease-in-out infinite;
+        }
+        @keyframes rosePulse {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 20px rgba(233,30,99,0.6)); }
+            50% { transform: scale(1.08); filter: drop-shadow(0 0 35px rgba(233,30,99,0.9)); }
+        }
+        
+        .main-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--rose-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+        .sub-title {
+            color: rgba(255, 215, 0, 0.6);
+            font-size: 0.75rem;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-bottom: 35px;
+        }
+        
+        .divider {
+            width: 60px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 0 auto 25px;
+        }
+        
+        .input-label {
+            color: var(--rose-light);
+            font-size: 0.7rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        .enchanted-input {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 50px;
+            padding: 16px 30px;
+            width: 100%;
+            max-width: 300px;
+            text-align: center;
+            color: var(--cream);
+            font-size: 1.2rem;
+            font-family: 'Poppins', sans-serif;
+            outline: none;
+            transition: all 0.4s ease;
+            margin: 0 auto 20px;
+            display: block;
+        }
+        .enchanted-input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.15), inset 0 0 20px rgba(255, 215, 0, 0.05);
+            background: rgba(255,255,255,0.08);
+        }
+        .enchanted-input::placeholder {
+            color: rgba(255,255,255,0.25);
+        }
+        
+        .garden-btn {
+            background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+            border: none;
+            border-radius: 50px;
+            padding: 18px 50px;
+            color: var(--cream);
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            box-shadow: 
+                0 10px 40px rgba(233, 30, 99, 0.4),
+                0 0 60px rgba(233, 30, 99, 0.15),
+                inset 0 1px 0 rgba(255,255,255,0.1);
+            transition: all 0.4s ease;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+        }
+        .garden-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 
+                0 15px 50px rgba(233, 30, 99, 0.6),
+                0 0 80px rgba(233, 30, 99, 0.25),
+                inset 0 1px 0 rgba(255,255,255,0.15);
+        }
+        .garden-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(30deg);
+            animation: btnShine 3s ease-in-out infinite;
+        }
+        @keyframes btnShine {
+            0% { left: -60%; }
+            100% { left: 120%; }
+        }
+        
+        .footer-text {
+            color: rgba(255,255,255,0.1);
+            font-size: 0.6rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-top: 30px;
+        }
+        
+        /* ============ SCREEN 2: GOLDEN GIFT BOX ============ */
+        .golden-gift-wrap {
+            text-align: center;
+            cursor: pointer;
+        }
+        .golden-box {
+            width: 180px; height: 180px;
+            margin: 0 auto 40px;
+            position: relative;
+            animation: goldenFloat 4s ease-in-out infinite;
+        }
+        @keyframes goldenFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-12px) rotate(2deg); }
+            75% { transform: translateY(-8px) rotate(-2deg); }
+        }
+        .golden-box-body {
+            width: 100%; height: 100%;
+            background: linear-gradient(135deg, #d4a574 0%, #f5deb3 25%, #d4a574 50%, #8b6914 100%);
+            border-radius: 16px;
+            position: relative;
+            box-shadow: 
+                0 25px 70px rgba(212, 165, 116, 0.3),
+                0 0 100px rgba(255, 215, 0, 0.1),
+                inset 0 2px 5px rgba(255,255,255,0.3),
+                inset 0 -2px 5px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        .golden-box-body::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: 
+                linear-gradient(90deg, transparent 48%, var(--gold) 48%, var(--gold) 52%, transparent 52%),
+                linear-gradient(0deg, transparent 48%, var(--gold) 48%, var(--gold) 52%, transparent 52%);
+            opacity: 0.7;
+        }
+        .golden-lid {
+            position: absolute;
+            top: -20px; left: -10px; right: -10px;
+            height: 50px;
+            background: linear-gradient(135deg, #e8c88a, #d4a574, #8b6914);
+            border-radius: 16px 16px 6px 6px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            transition: transform 0.6s ease;
+            z-index: 2;
+        }
+        .golden-box:hover .golden-lid {
+            transform: translateY(-60px) rotate(-15deg);
+        }
+        .golden-bow {
+            position: absolute;
+            top: -35px; left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+        }
+        .golden-bow svg {
+            width: 70px; height: 50px;
+            filter: drop-shadow(0 3px 10px rgba(0,0,0,0.3));
+            animation: bowTwitch 2s ease-in-out infinite;
+        }
+        @keyframes bowTwitch {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-5deg); }
+            75% { transform: rotate(5deg); }
+        }
+        .golden-sparkle {
+            position: absolute;
+            width: 6px; height: 6px;
+            background: var(--gold);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--gold), 0 0 20px var(--gold);
+            animation: sparkleBlink 1.5s ease-in-out infinite;
+        }
+        @keyframes sparkleBlink {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+        
+        .gift-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--gold-light);
+            margin-bottom: 10px;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+        }
+        .gift-sub {
+            color: rgba(255,255,255,0.4);
+            font-size: 0.9rem;
+        }
+        
+        /* ============ SCREEN 3: ROSE BLOOMING ============ */
+        .blooming-container {
+            text-align: center;
+        }
+        .blooming-rose {
+            width: 150px; height: 150px;
+            margin: 0 auto 40px;
+            position: relative;
+        }
+        .rose-layer {
+            position: absolute;
+            border-radius: 50%;
+            animation: roseBloom 3s ease-out forwards;
+            opacity: 0;
+        }
+        .rose-layer:nth-child(1) { 
+            width: 150px; height: 150px; 
+            background: radial-gradient(circle, var(--rose-dark), var(--rose));
+            top: 0; left: 0;
+            animation-delay: 0s;
+            box-shadow: 0 0 60px rgba(233, 30, 99, 0.5);
+        }
+        .rose-layer:nth-child(2) { 
+            width: 120px; height: 120px; 
+            background: radial-gradient(circle, var(--rose), var(--rose-light));
+            top: 15px; left: 15px;
+            animation-delay: 0.3s;
+        }
+        .rose-layer:nth-child(3) { 
+            width: 90px; height: 90px; 
+            background: radial-gradient(circle, var(--rose-light), #f8bbd0);
+            top: 30px; left: 30px;
+            animation-delay: 0.6s;
+        }
+        .rose-layer:nth-child(4) { 
+            width: 60px; height: 60px; 
+            background: radial-gradient(circle, #f8bbd0, #fce4ec);
+            top: 45px; left: 45px;
+            animation-delay: 0.9s;
+        }
+        .rose-layer:nth-child(5) { 
+            width: 30px; height: 30px; 
+            background: radial-gradient(circle, #fce4ec, #fff);
+            top: 60px; left: 60px;
+            animation-delay: 1.2s;
+        }
+        @keyframes roseBloom {
+            0% { transform: scale(0); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .blooming-text {
+            color: var(--gold-light);
+            font-size: 1.2rem;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            animation: textFadeIn 2s ease-out 1.5s both;
+        }
+        @keyframes textFadeIn {
+            0% { opacity: 0; letter-spacing: 20px; }
+            100% { opacity: 1; letter-spacing: 8px; }
+        }
+        
+        /* ============ SCREEN 4: LOVE LETTER COUNTDOWN ============ */
+        .letter-container {
+            background: linear-gradient(135deg, #2d0a14, #1a0510);
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            border-radius: 20px;
+            padding: 50px 40px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 
+                0 30px 80px rgba(0,0,0,0.5),
+                0 0 60px rgba(233, 30, 99, 0.1);
+            position: relative;
+        }
+        .letter-container::before {
+            content: '';
+            position: absolute;
+            top: 15px; left: 15px; right: 15px; bottom: 15px;
+            border: 1px solid rgba(255, 215, 0, 0.08);
+            border-radius: 15px;
+            pointer-events: none;
+        }
+        .wax-seal {
+            width: 60px; height: 60px;
+            background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+            border-radius: 50%;
+            margin: 0 auto 30px;
+            box-shadow: 0 5px 20px rgba(233, 30, 99, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .wax-seal svg {
+            width: 30px; height: 30px;
+            fill: var(--gold);
+        }
+        .countdown-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--rose-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            animation: countScale 1s ease-out;
+        }
+        @keyframes countScale {
+            0% { transform: scale(0.3); opacity: 0; }
+            60% { transform: scale(1.15); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .countdown-label {
+            color: rgba(255,255,255,0.4);
+            font-size: 0.8rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-top: 15px;
+        }
+        
+        /* ============ SCREEN 5: BIRTHDAY GARDEN ============ */
+        .garden-birthday-container {
+            text-align: center;
+            max-width: 600px;
+        }
+        .garden-gif-box {
+            width: 260px; height: 260px;
+            margin: 0 auto 30px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 
+                0 0 80px rgba(233, 30, 99, 0.3),
+                0 20px 60px rgba(0,0,0,0.4),
+                inset 0 0 60px rgba(255, 215, 0, 0.1);
+            position: relative;
+        }
+        .garden-gif-box::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, var(--rose), var(--gold), var(--rose-light), var(--rose));
+            animation: ringRotate 4s linear infinite;
+            z-index: -1;
+        }
+        @keyframes ringRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .garden-gif-box img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+        .garden-bday-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--rose-light), var(--rose));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.3));
+            animation: gardenTitleGlow 3s ease-in-out infinite;
+        }
+        @keyframes gardenTitleGlow {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(255,215,0,0.3)); }
+            50% { filter: drop-shadow(0 0 40px rgba(233,30,99,0.6)); }
+        }
+        .garden-bday-sub {
+            color: rgba(255,255,255,0.5);
+            font-size: 0.85rem;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+        .love-poem {
+            color: rgba(255,255,255,0.75);
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.3rem;
+            line-height: 2;
+            max-width: 450px;
+            margin: 0 auto 30px;
+        }
+        .garden-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+        .garden-btn-small {
+            padding: 14px 35px;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-replay {
+            background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+            color: #fff;
+            box-shadow: 0 8px 30px rgba(233, 30, 99, 0.3);
+        }
+        .btn-share {
+            background: linear-gradient(135deg, #2e7d32, #4caf50);
+            color: #fff;
+            box-shadow: 0 8px 30px rgba(46, 125, 50, 0.3);
+        }
+        .garden-btn-small:hover {
+            transform: translateY(-3px);
+        }
+        
+        /* ============ SCREEN 6: FINAL LOVE CARD ============ */
+        .love-card {
+            background: linear-gradient(160deg, rgba(45, 10, 20, 0.95), rgba(26, 5, 16, 0.98));
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 420px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 
+                0 40px 100px rgba(0,0,0,0.6),
+                0 0 80px rgba(233, 30, 99, 0.1);
+            position: relative;
+            overflow: hidden;
+            animation: cardReveal 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        @keyframes cardReveal {
+            0% { transform: perspective(1000px) rotateY(90deg) scale(0.8); opacity: 0; }
+            100% { transform: perspective(1000px) rotateY(0) scale(1); opacity: 1; }
+        }
+        .love-card::before {
+            content: '';
+            position: absolute;
+            top: -100px; right: -100px;
+            width: 300px; height: 300px;
+            background: radial-gradient(circle, rgba(255,215,0,0.05), transparent 70%);
+            pointer-events: none;
+        }
+        .love-card-gif {
+            width: 100%;
+            height: 200px;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 25px;
+            border: 2px solid rgba(255, 215, 0, 0.15);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .love-card-gif img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+        }
+        .love-card h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, var(--gold-light), var(--rose-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+        }
+        .love-card .wish-line {
+            color: rgba(255,255,255,0.65);
+            font-size: 0.9rem;
+            line-height: 1.8;
+            font-style: italic;
+            margin-bottom: 8px;
+        }
+        .love-card .divider-small {
+            width: 40px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 15px auto;
+        }
+        .card-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 25px;
+        }
+        .card-btn {
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+        }
+        .card-btn-replay {
+            background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+            color: #fff;
+        }
+        .card-btn-share {
+            background: linear-gradient(135deg, #388e3c, #66bb6a);
+            color: #fff;
+        }
+        .card-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+        
+        /* ============ PARTICLE CANVAS ============ */
+        #particle-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 90;
+        }
+        
+        /* ============ GOLDEN DUST ============ */
+        .gold-dust {
+            position: fixed;
+            width: 3px; height: 3px;
+            background: var(--gold);
+            border-radius: 50%;
+            box-shadow: 0 0 6px var(--gold);
+            pointer-events: none;
+            z-index: 50;
+            animation: dustFloat linear infinite;
+        }
+        @keyframes dustFloat {
+            0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 0.5; }
+            100% { transform: translateY(-100px) translateX(100px); opacity: 0; }
+        }
+        
+        /* ============ VINE DECORATIONS ============ */
+        .vine {
+            position: fixed;
+            pointer-events: none;
+            z-index: 3;
+            opacity: 0.3;
+        }
+        .vine svg {
+            animation: vineSway 8s ease-in-out infinite;
+        }
+        @keyframes vineSway {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+        
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 600px) {
+            .garden-frame { padding: 40px 25px; }
+            .main-title { font-size: 2rem; }
+            .garden-bday-title { font-size: 2.8rem; }
+            .countdown-text { font-size: 4rem; }
+            .garden-gif-box { width: 200px; height: 200px; }
+            .love-poem { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Butterfly Canvas -->
+    <canvas id="butterfly-canvas"></canvas>
+    
+    <!-- Particle Canvas for celebrations -->
+    <canvas id="particle-canvas"></canvas>
+    
+    <!-- Glowing Orbs -->
+    <div class="orb" style="width:300px;height:300px;background:radial-gradient(circle,rgba(233,30,99,0.3),transparent);top:10%;left:-5%;"></div>
+    <div class="orb" style="width:250px;height:250px;background:radial-gradient(circle,rgba(255,215,0,0.15),transparent);bottom:10%;right:-5%;animation-delay:-5s;"></div>
+    <div class="orb" style="width:200px;height:200px;background:radial-gradient(circle,rgba(233,30,99,0.2),transparent);top:50%;right:10%;animation-delay:-8s;"></div>
+    
+    <!-- Vine Decorations -->
+    <div class="vine" style="top:0;left:0;">
+        <svg width="150" height="400" viewBox="0 0 150 400" fill="none">
+            <path d="M0 0 Q75 100 50 200 T80 400" stroke="rgba(255,215,0,0.2)" stroke-width="1" fill="none"/>
+            <circle cx="50" cy="100" r="3" fill="rgba(233,30,99,0.3)"/>
+            <circle cx="70" cy="200" r="4" fill="rgba(255,215,0,0.2)"/>
+            <circle cx="60" cy="300" r="3" fill="rgba(233,30,99,0.25)"/>
+        </svg>
+    </div>
+    <div class="vine" style="top:0;right:0;transform:scaleX(-1);">
+        <svg width="150" height="400" viewBox="0 0 150 400" fill="none">
+            <path d="M0 0 Q75 100 50 200 T80 400" stroke="rgba(255,215,0,0.15)" stroke-width="1" fill="none"/>
+            <circle cx="50" cy="150" r="3" fill="rgba(233,30,99,0.2)"/>
+            <circle cx="65" cy="250" r="4" fill="rgba(255,215,0,0.15)"/>
+        </svg>
+    </div>
+    
+    <!-- ============ SCREEN 1: ENCHANTED GARDEN ENTRANCE ============ -->
+    <div class="screen" id="screen1">
+        <div class="garden-frame">
+            <div class="rose-emblem">
+                <svg viewBox="0 0 100 100">
+                    <defs><radialGradient id="roseGrad" cx="50%" cy="50%"><stop offset="0%" style="stop-color:#f48fb1"/><stop offset="100%" style="stop-color:#e91e63"/></radialGradient></defs>
+                    <ellipse cx="50" cy="50" rx="20" ry="35" fill="url(#roseGrad)" transform="rotate(0 50 50)"/>
+                    <ellipse cx="50" cy="50" rx="20" ry="35" fill="url(#roseGrad)" transform="rotate(72 50 50)"/>
+                    <ellipse cx="50" cy="50" rx="20" ry="35" fill="url(#roseGrad)" transform="rotate(144 50 50)"/>
+                    <ellipse cx="50" cy="50" rx="20" ry="35" fill="url(#roseGrad)" transform="rotate(216 50 50)"/>
+                    <ellipse cx="50" cy="50" rx="20" ry="35" fill="url(#roseGrad)" transform="rotate(288 50 50)"/>
+                    <circle cx="50" cy="50" r="12" fill="#fce4ec"/>
+                </svg>
+            </div>
+            <div class="main-title">Happy Birthday</div>
+            <div class="sub-title">My Dear Faria</div>
+            <div class="divider"></div>
+            <div class="input-label">Birthday Queen</div>
+            <input type="text" class="enchanted-input" id="nameInput" placeholder="Enter Her Name" value="Dear Faria">
+            <button class="garden-btn" onclick="enterGarden()">Click me to open</button>
+            <div class="footer-text">Made with Love</div>
+        </div>
+    </div>
+    
+    <!-- ============ SCREEN 2: GOLDEN GIFT ============ -->
+    <div class="screen hidden" id="screen2">
+        <div class="golden-gift-wrap" onclick="openGoldenGift()">
+            <div class="golden-box">
+                <div class="golden-bow">
+                    <svg viewBox="0 0 70 50">
+                        <path d="M35 25 Q20 5 5 15 Q20 25 35 25 Q50 25 65 15 Q50 5 35 25" fill="#ffd700"/>
+                        <circle cx="35" cy="25" r="5" fill="#e91e63"/>
+                    </svg>
+                </div>
+                <div class="golden-lid"></div>
+                <div class="golden-box-body">
+                    <div class="golden-sparkle" style="top:20%;left:15%;animation-delay:0s;"></div>
+                    <div class="golden-sparkle" style="top:70%;right:20%;animation-delay:0.5s;"></div>
+                    <div class="golden-sparkle" style="bottom:30%;left:25%;animation-delay:1s;"></div>
+                    <div class="golden-sparkle" style="top:40%;right:15%;animation-delay:1.5s;"></div>
+                </div>
+            </div>
+            <div class="gift-title">A Golden Surprise</div>
+            <div class="gift-sub">Touch the gift to unwrap</div>
+        </div>
+    </div>
+    
+    <!-- ============ SCREEN 3: ROSE BLOOMING ============ -->
+    <div class="screen hidden" id="screen3">
+        <div class="blooming-container">
+            <div class="blooming-rose">
+                <div class="rose-layer"></div>
+                <div class="rose-layer"></div>
+                <div class="rose-layer"></div>
+                <div class="rose-layer"></div>
+                <div class="rose-layer"></div>
+            </div>
+            <div class="blooming-text">Blooming For Faria...</div>
+        </div>
+    </div>
+    
+    <!-- ============ SCREEN 4: LOVE LETTER COUNTDOWN ============ -->
+    <div class="screen hidden" id="screen4">
+        <div class="letter-container">
+            <div class="wax-seal">
+                <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </div>
+            <div class="countdown-text" id="countDisplay">3</div>
+            <div class="countdown-label">Moments Until Magic</div>
+        </div>
+    </div>
+    
+    <!-- ============ SCREEN 5: BIRTHDAY GARDEN ============ -->
+    <div class="screen hidden" id="screen5">
+        <div class="garden-birthday-container">
+<div class="garden-gif-box">
+    <img src="https://media1.giphy.com/media/l4FGFMj67pvzE8932/giphy.gif" alt="Birthday Cake">
+</div>
+            
+        <!-- <div class="garden-gif-box">
+    <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" alt="Happy Birthday" onerror="this.src='https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif'">
+</div> -->
+            <div class="garden-bday-title" id="gardenTitle">Happy Birthday!</div>
+            <div class="garden-bday-sub">My Eternal Rose</div>
+            <div class="love-poem" id="lovePoem"></div>
+            <!-- <div class="garden-actions">
+                <button class="garden-btn-small btn-replay" onclick="replayGarden()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>
+                    Replay
+                </button>
+                <button class="garden-btn-small btn-share" onclick="shareGarden()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                    Share
+                </button>
+            </div> -->
+        </div>
+    </div>
+    
+    <!-- ============ SCREEN 6: FINAL LOVE CARD ============ -->
+    <div class="screen hidden" id="screen6">
+        <div class="love-card">
+            <div class="love-card-gif">
+                <img src="https://media.giphy.com/media/3ohs4BSacFKI7A717y/giphy.gif" alt="Cute" onerror="this.src='https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif'">
+            </div>
+            <h2 id="cardTitle">Happy Birthday!</h2>
+            <p class="wish-line">"May your day bloom with endless joy"</p>
+            <div class="divider-small"></div>
+            <p class="wish-line">"You are the most beautiful flower in my garden of life"</p>
+            <p class="wish-line">"Forever and always, with all my love"</p>
+            <div class="card-actions">
+                <button class="card-btn card-btn-replay" onclick="replayGarden()">Replay</button>
+                <!-- <button class="card-btn card-btn-share" onclick="shareGarden()">Share</button> -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============ GLOBAL ============
+        let herName = "Dear Faria";
+        const poemLines = [
+            "Roses are red, violets are blue,",
+            "Every day with you feels brand new...",
+            "Your smile outshines the morning dew,",
+            "My heart beats only for you...",
+            "Happy Birthday, my love so true!"
+        ];
+        
+        // ============ BUTTERFLIES ============
+        const bfCanvas = document.getElementById('butterfly-canvas');
+        const bfCtx = bfCanvas.getContext('2d');
+        let butterflies = [];
+        
+        function initBf() {
+            bfCanvas.width = window.innerWidth;
+            bfCanvas.height = window.innerHeight;
+        }
+        initBf();
+        window.addEventListener('resize', initBf);
+        
+        class Butterfly {
+            constructor() {
+                this.x = Math.random() * bfCanvas.width;
+                this.y = bfCanvas.height + 20;
+                this.vx = (Math.random() - 0.5) * 2;
+                this.vy = -(Math.random() * 1.5 + 0.5);
+                this.size = Math.random() * 8 + 6;
+                this.wingAngle = 0;
+                this.wingSpeed = Math.random() * 0.2 + 0.1;
+                this.hue = Math.random() > 0.5 ? 330 : 45; // rose or gold
+            }
+            update() {
+                this.x += this.vx + Math.sin(this.wingAngle * 3) * 0.5;
+                this.y += this.vy;
+                this.wingAngle += this.wingSpeed;
+                this.vx += (Math.random() - 0.5) * 0.1;
+            }
+            draw() {
+                const wingW = Math.abs(Math.sin(this.wingAngle)) * this.size;
+                bfCtx.save();
+                bfCtx.translate(this.x, this.y);
+                bfCtx.fillStyle = `hsla(${this.hue}, 80%, 60%, 0.7)`;
+                // Left wing
+                bfCtx.beginPath();
+                bfCtx.ellipse(-wingW/2, 0, wingW, this.size * 0.7, -0.3, 0, Math.PI * 2);
+                bfCtx.fill();
+                // Right wing
+                bfCtx.beginPath();
+                bfCtx.ellipse(wingW/2, 0, wingW, this.size * 0.7, 0.3, 0, Math.PI * 2);
+                bfCtx.fill();
+                // Body
+                bfCtx.fillStyle = `hsla(${this.hue}, 60%, 40%, 0.9)`;
+                bfCtx.beginPath();
+                bfCtx.ellipse(0, 0, 2, this.size * 0.4, 0, 0, Math.PI * 2);
+                bfCtx.fill();
+                bfCtx.restore();
+            }
+        }
+        
+        function animateButterflies() {
+            bfCtx.clearRect(0, 0, bfCanvas.width, bfCanvas.height);
+            
+            // Spawn new butterflies
+            if (Math.random() < 0.03 && butterflies.length < 15) {
+                butterflies.push(new Butterfly());
+            }
+            
+            butterflies = butterflies.filter(b => {
+                b.update();
+                b.draw();
+                return b.y > -30 && b.x > -50 && b.x < bfCanvas.width + 50;
+            });
+            
+            requestAnimationFrame(animateButterflies);
+        }
+        animateButterflies();
+        
+        // ============ PARTICLES FOR CELEBRATION ============
+        const pCanvas = document.getElementById('particle-canvas');
+        const pCtx = pCanvas.getContext('2d');
+        let particles = [];
+        
+        function initP() {
+            pCanvas.width = window.innerWidth;
+            pCanvas.height = window.innerHeight;
+        }
+        initP();
+        window.addEventListener('resize', initP);
+        
+        function createFirework(x, y) {
+            const colors = ['#e91e63', '#f48fb1', '#ffd700', '#ff6347', '#da70d6', '#ff8c00', '#ff69b4'];
+            for (let i = 0; i < 50; i++) {
+                const angle = (Math.PI * 2 / 50) * i + (Math.random() - 0.5) * 0.2;
+                const speed = Math.random() * 4 + 2;
+                particles.push({
+                    x: x, y: y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    life: 1,
+                    decay: Math.random() * 0.01 + 0.008,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    size: Math.random() * 4 + 1,
+                    gravity: 0.03
+                });
+            }
+        }
+        
+        function animateParticles() {
+            pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+            particles = particles.filter(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += p.gravity;
+                p.vx *= 0.99;
+                p.life -= p.decay;
+                
+                pCtx.save();
+                pCtx.globalAlpha = p.life;
+                pCtx.fillStyle = p.color;
+                pCtx.shadowBlur = 10;
+                pCtx.shadowColor = p.color;
+                pCtx.beginPath();
+                pCtx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
+                pCtx.fill();
+                pCtx.restore();
+                
+                return p.life > 0;
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+        
+        // ============ GOLDEN DUST ============
+        function createGoldDust() {
+            const dust = document.createElement('div');
+            dust.className = 'gold-dust';
+            dust.style.left = Math.random() * 100 + '%';
+            dust.style.animationDuration = (Math.random() * 8 + 6) + 's';
+            dust.style.animationDelay = Math.random() * 4 + 's';
+            document.body.appendChild(dust);
+            setTimeout(() => dust.remove(), 15000);
+        }
+        setInterval(createGoldDust, 600);
+        
+        // ============ ROSE PETALS ============
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.className = 'petal-css';
+            petal.style.left = Math.random() * 100 + '%';
+            petal.style.animationDuration = (Math.random() * 5 + 4) + 's';
+            petal.style.animationDelay = Math.random() * 3 + 's';
+            const s = document.createElement('style');
+            document.body.appendChild(petal);
+            setTimeout(() => petal.remove(), 10000);
+        }
+        setInterval(createPetal, 400);
+        
+        // ============ SCREEN MANAGEMENT ============
+        function showScreen(num) {
+            document.querySelectorAll('.screen').forEach((s, i) => {
+                s.classList.toggle('hidden', i + 1 !== num);
+            });
+        }
+        
+        // ============ SCREEN 1 -> 2 ============
+        function enterGarden() {
+            const input = document.getElementById('nameInput').value.trim();
+            if (input) herName = input;
+            showScreen(2);
+        }
+        
+        // ============ SCREEN 2 -> 3 ============
+        function openGoldenGift() {
+            // Lid flies off effect
+            const lid = document.querySelector('.golden-lid');
+            lid.style.transform = 'translateY(-200px) rotate(-30deg)';
+            lid.style.opacity = '0';
+            
+            // Explosion of particles
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    createFirework(
+                        window.innerWidth / 2 + (Math.random() - 0.5) * 100,
+                        window.innerHeight / 2 + (Math.random() - 0.5) * 50
+                    );
+                }, i * 100);
+            }
+            
+            setTimeout(() => {
+                showScreen(3);
+                setTimeout(() => {
+                    showScreen(4);
+                    startCountdown();
+                }, 3500);
+            }, 800);
+        }
+        
+        // ============ COUNTDOWN ============
+        function startCountdown() {
+            let count = 3;
+            const el = document.getElementById('countDisplay');
+            
+            function updateCount() {
+                el.textContent = count;
+                el.style.animation = 'none';
+                el.offsetHeight;
+                el.style.animation = 'countScale 0.9s ease-out';
+                
+                // Firework on each count
+                createFirework(
+                    Math.random() * window.innerWidth * 0.6 + window.innerWidth * 0.2,
+                    Math.random() * 200 + 100
+                );
+                
+                count--;
+                if (count >= 1) {
+                    setTimeout(updateCount, 1000);
+                } else {
+                    setTimeout(() => {
+                        // Grand finale fireworks
+                        for (let i = 0; i < 10; i++) {
+                            setTimeout(() => {
+                                createFirework(
+                                    Math.random() * window.innerWidth,
+                                    Math.random() * window.innerHeight * 0.4 + 50
+                                );
+                            }, i * 150);
+                        }
+                        showGardenBirthday();
+                    }, 800);
+                }
+            }
+            updateCount();
+        }
+        
+        // ============ SHOW BIRTHDAY ============
+        function showGardenBirthday() {
+            document.getElementById('gardenTitle').textContent = `Happy Birthday ${herName}!`;
+            document.getElementById('cardTitle').textContent = `Happy Birthday ${herName}!`;
+            showScreen(5);
+            typePoem();
+            
+            setTimeout(() => {
+                showScreen(6);
+                // Launch celebration fireworks
+                for (let i = 0; i < 6; i++) {
+                    setTimeout(() => {
+                        createFirework(
+                            Math.random() * window.innerWidth,
+                            Math.random() * window.innerHeight * 0.5 + 50
+                        );
+                    }, i * 400);
+                }
+                // Start heavy petal rain
+                for (let i = 0; i < 20; i++) setTimeout(createPetal, i * 100);
+            }, 10000);
+        }
+        
+        // ============ TYPEWRITER POEM ============
+        function typePoem() {
+            const el = document.getElementById('lovePoem');
+            let lineIdx = 0, charIdx = 0;
+            el.innerHTML = '';
+            
+            function type() {
+                if (lineIdx >= poemLines.length) return;
+                const line = poemLines[lineIdx];
+                if (charIdx <= line.length) {
+                    let html = '';
+                    for (let i = 0; i <= lineIdx; i++) {
+                        if (i < lineIdx) html += poemLines[i] + '<br>';
+                        else html += line.substring(0, charIdx);
+                    }
+                    el.innerHTML = html + '<span class="caret" style="display:inline-block;width:2px;height:1.1em;background:#ffd700;margin-left:3px;animation:blink 0.7s step-end infinite;"></span>';
+                    charIdx++;
+                    setTimeout(type, 60);
+                } else {
+                    lineIdx++;
+                    charIdx = 0;
+                    setTimeout(type, 400);
+                }
+            }
+            type();
+        }
+        
+        // ============ REPLAY & SHARE ============
+        function replayGarden() {
+            particles = [];
+            showScreen(1);
+        }
+        function shareGarden() {
+            const text = `Happy Birthday ${herName}! A magical garden of love made just for you!`;
+            if (navigator.share) navigator.share({ title: 'Happy Birthday!', text });
+            else alert('Copy and share:\n\n' + text);
+        }
+        
+        // Enter key
+        document.getElementById('nameInput').addEventListener('keypress', e => {
+            if (e.key === 'Enter') enterGarden();
+        });
+    </script>
+</body>
+</html>
